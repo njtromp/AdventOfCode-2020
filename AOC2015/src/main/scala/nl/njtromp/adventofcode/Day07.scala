@@ -60,18 +60,12 @@ class Day07 extends Puzzle[Long] {
 
   private def execute(instructions: List[String]): Map[String, Port] =
     instructions.foreach {
-      case s"$input1 AND $input2 -> $output" =>
-        BinaryPort(input1, input2, _ & _, output)
-      case s"$input1 OR $input2 -> $output" =>
-        BinaryPort(input1, input2, _ | _, output)
-      case s"$input LSHIFT $move -> $output" =>
-        UnaryPort(input, _ << move.toInt, output)
-      case s"$input RSHIFT $move -> $output" =>
-        UnaryPort(input, _ >> move.toInt, output)
-      case s"NOT $input -> $output" =>
-        UnaryPort(input, _ ^ 0xFFFF, output)
-      case s"$value -> $wire" =>
-        Source(value, wire)
+      case s"$input1 AND $input2 -> $output" => BinaryPort(input1, input2, _ & _, output)
+      case s"$input1 OR $input2 -> $output" => BinaryPort(input1, input2, _ | _, output)
+      case s"$input LSHIFT $move -> $output" => UnaryPort(input, _ << move.toInt, output)
+      case s"$input RSHIFT $move -> $output" => UnaryPort(input, _ >> move.toInt, output)
+      case s"NOT $input -> $output" => UnaryPort(input, _ ^ 0xFFFF, output)
+      case s"$value -> $wire" => Source(value, wire)
     }
     Port.ports.toMap
 
