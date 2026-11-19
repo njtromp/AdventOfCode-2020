@@ -17,30 +17,21 @@ class Day07 extends Puzzle[Long] {
   }
 
   private case class Source(value: String, output: String) extends Port(output) {
-    private var cache: Option[Int] = None
-    override def activate(): Int =
-      cache match
-        case None =>
-          val result = if isANumber(value) then
-            value.toInt
-          else
-            Port.ports(value).activate() & 0xFFFF
-          cache = Some(result)
-          result
-        case Some(result) => result
+    private val cache = mutable.Map.empty[String, Int].withDefault(value =>
+      if isANumber(value) then
+        value.toInt
+      else
+        Port.ports(value).activate() & 0xFFFF
+    )
+    override def activate(): Int = cache(value)
   }
 
   private case class UnaryPort(input: String, f: Int => Int, output: String) extends Port(output) {
-    private var cache: Option[Int] = None
+    private val cache = mutable.Map.empty[String, Int].withDefault(input => f.apply(Port.ports(input).activate()) & 0xFFFF)
     if isANumber(input) then
       Source(input, input)
     override def activate(): Int =
-      cache match
-        case None =>
-          val result = f.apply(Port.ports(input).activate()) & 0xFFFF
-          cache = Some(result)
-          result
-        case Some(result) => result
+      cache(input)
   }
 
   private case class BinaryPort(input1: String, input2: String, f: (Int, Int) => Int, output: String) extends Port(output) {
