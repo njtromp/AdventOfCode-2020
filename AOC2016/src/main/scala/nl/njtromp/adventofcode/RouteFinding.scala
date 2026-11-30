@@ -121,6 +121,32 @@ trait RouteFinding extends SimpleMapTypes {
     if weightToStart(finish) == Long.MaxValue then List.empty
     else reconstructAllPaths(start, finish, sources)
 
+  def aStar[A](start: A, finish: A, neighbors: A => List[A], weight: (A, A) => Long, heuristic: A => Long): List[A] =
+    val weightToStart = mutable.Map.empty[A, Long].withDefaultValue(Long.MaxValue)
+    val source = mutable.Map.empty[A, A]
+    val toBeVisited = mutable.PriorityQueue.empty[A](using Ordering.by(n => -weightToStart(n) - heuristic(n)))
+    val visited = mutable.Set.empty[A]
+    weightToStart(start) = 0
+    toBeVisited.enqueue(start)
+    while toBeVisited.nonEmpty do
+      val current = toBeVisited.dequeue()
+      if current == finish then
+        return reconstructPath(start, finish, source)
+      // The queue might hold positions with an 'old' (lower) priority so if we encounter one of them, we must skip it.
+      if !visited.contains(current) then
+        visited += current
+        val length = weightToStart(current)
+        neighbors(current).foreach(n =>
+          // Relax
+          val delta = weight(current, n)
+          if length + delta < weightToStart(n) then
+            weightToStart(n) = length + delta
+            source += n -> current
+          if !visited.contains(n) then
+            toBeVisited.enqueue(n)
+        )
+    List.empty
+
   protected def reconstructPath[A](start: A, current: A, source: mutable.Map[A, A]): List[A] =
     def reconstructPath(current: A): List[A] =
       if (current == start)
