@@ -4,8 +4,8 @@ import scala.reflect.ClassTag
 
 trait SimpleMapTypes {
   //           (y,   x)
-  type Delta = (Int, Int)
-  type Pos =   (Int, Int)
+  type Delta = (y: Int, x: Int)
+  type Pos =   (y: Int, x: Int)
 
   val UP: Delta = (-1, 0)
   val DOWN: Delta = (1, 0)
@@ -24,13 +24,13 @@ trait SimpleMapTypes {
   val ALL_DIRECTIONS: List[Delta] = SQUARE ++ DIAGONAL
 
   extension (p: Pos)
-    def -(o: Pos): Delta = (p._1 - o._1, p._2 - o._2)
-    def +(d: Delta): Pos = (p._1 + d._1, p._2 + d._2)
-    def /(l: Int): Pos = (p._1 / l, p._2 / l)
+    def -(o: Pos): Delta = (p.y - o.y, p.x - o.x)
+    def +(d: Delta): Pos = (p.y + d.y, p.x + d.x)
+    def /(l: Int): Pos = (p.y / l, p.x / l)
 
   extension (d: Delta)
-    def *(l: Int): Pos = (l * d._1, l * d._2)
-    def manhattan: Int = Math.abs(d._1) + Math.abs(d._2)
+    def *(l: Int): Pos = (l * d.y, l * d.x)
+    def manhattan: Int = Math.abs(d.y) + Math.abs(d.x)
     def opposite: Delta = (0, 0) - d
 
 }
@@ -38,9 +38,9 @@ trait SimpleMapTypes {
 class SimpleMap[A](val elems: Array[Array[A]]) extends SimpleMapTypes {
   val height: Int = elems.length
   val width: Int = elems.map(_.length).max
-  def apply(p: Pos): A = elems(p._1)(p._2)
-  def update(p: Pos, v: A): Unit = elems(p._1)(p._2) = v
-  def isOnMap(p: Pos): Boolean = elems.indices.contains(p._1) && elems(0).indices.contains(p._2)
+  def apply(p: Pos): A = elems(p.y)(p.x)
+  def update(p: Pos, v: A): Unit = elems(p.y)(p.x) = v
+  def isOnMap(p: Pos): Boolean = elems.indices.contains(p.y) && elems(0).indices.contains(p.x)
   def row(y: Int): List[A] = elems(y).toList
   def rows(): List[String] = elems.map(_.mkString).toList
   def column(x: Int): List[A] = (0 until height).map(elems(_)(x)).toList

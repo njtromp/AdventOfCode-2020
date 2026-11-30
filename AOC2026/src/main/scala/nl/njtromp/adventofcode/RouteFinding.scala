@@ -153,7 +153,7 @@ trait RouteFinding extends SimpleMapTypes {
 
   protected def printPath[A](map: SimpleMap[A], path: List[Pos]): Unit =
     def decodeMove(move: List[Pos]): Char =
-        val delta: Delta = (move.last._1 - move.head._1, move.last._2 - move.head._2)
+        val delta: Delta = (move.last.y - move.head.y, move.last.x - move.head.x)
         if (delta == UP)
           '^'
         else if (delta == DOWN)
