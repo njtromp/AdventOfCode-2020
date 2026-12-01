@@ -65,8 +65,7 @@ object LeaderBoard {
       case Left(error) => Console.err.println(error)
       case Right(result) =>
         result.members
-          .sortBy[Int](_.score)
-          .reverse
+          .sortBy[Int](-_.score)
           .foreach(m => println(f"${m.score}%7s : (${m.stars}) ${m.name}"))
     }
 }
