@@ -8,7 +8,7 @@ import sttp.model.StatusCode
 import sttp.model.StatusCode.Ok
 
 import java.io.{File, FileWriter}
-import java.time.{LocalDateTime, Year, ZoneOffset}
+import java.time.{Duration, LocalDateTime, Year, ZoneOffset}
 import scala.io.Source
 
 object LeaderBoard {
@@ -54,11 +54,12 @@ object LeaderBoard {
   def showLeaderBoard(year: Int, cookie: String): Unit =
     val scoring: Response[String] = quickRequest.get(uri"https://adventofcode.com/$year/leaderboard/private/view/1030938.json")
       .cookie("session", cookie).send()
-    if scoring.code == Ok then {
+    if scoring.code == Ok then
       val writer = new FileWriter(new File(getClass.getResource("/leaderboard.json").getFile))
       writer.write(scoring.body)
       writer.close()
-    }
+
+    println("Total number of stars.")
 
     val json = Source.fromInputStream(getClass.getResourceAsStream("/leaderboard.json")).getLines().mkString
     decode[Event](json) match {
@@ -67,6 +68,24 @@ object LeaderBoard {
         result.members
           .sortBy[Int](-_.score)
           .foreach(m => println(f"${m.score}%7s : (${m.stars}) ${m.name}"))
+    }
+
+    println("Total time for solving part 2.")
+
+    decode[Event](json) match {
+      case Left(error) => Console.err.println(error)
+      case Right(result) =>
+        def delta(d: Day): Option[Long] =
+          d.two.map(s => Duration.between(d.one.startTimeStamp, s.startTimeStamp).getSeconds)
+        def total(m: Member): Long = m.days.flatMap(delta).sum
+        def complete(m: Member): Boolean = m.days.forall(_.two.isDefined)
+        result.members
+          .sortBy(m => (!complete(m), total(m))) // false < true -> complete members first
+          .foreach { m =>
+            val t = total(m)
+            val marker = if complete(m) then "" else " (only first star on some day)"
+            println(f"${t / 3600}%4d:${t / 60 % 60}%02d:${t % 60}%02d : (${m.stars}) ${m.name}$marker")
+          }
     }
 }
 
