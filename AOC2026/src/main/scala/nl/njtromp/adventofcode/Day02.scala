@@ -5,7 +5,7 @@ import scala.annotation.tailrec
 class Day02 extends Puzzle[Long] {
 
   private val waypointOrder = "roygbv"
-  private val rarrangedWaypointOrder = "rvbgyo"
+  private val rearrangedWaypointOrder = "rvbgyo"
 
   private def driveRobot(program: String): Long =
     @tailrec
@@ -22,7 +22,7 @@ class Day02 extends Puzzle[Long] {
     drive(0, program, 0)
 
   private def rearrange(program: String): String =
-    rarrangedWaypointOrder.flatMap(w => s"$w" * program.count(_ == w))
+    rearrangedWaypointOrder.flatMap(w => s"$w" * program.count(_ == w))
 
   override def exampleAnswerPart1: Long = 16 + 11 + 30 + 35
   override def solvePart1(lines: List[String]): Long =
