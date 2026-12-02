@@ -70,7 +70,7 @@ object LeaderBoard {
           .foreach(m => println(f"${m.score}%7s : (${m.stars}) ${m.name}"))
     }
 
-    println("Total time for solving part 2.")
+    println("Total time for solving part 2 breaks ties.")
 
     decode[Event](json) match {
       case Left(error) => Console.err.println(error)
@@ -80,7 +80,7 @@ object LeaderBoard {
         def total(m: Member): Long = m.days.flatMap(delta).sum
         def complete(m: Member): Boolean = m.days.forall(_.two.isDefined)
         result.members
-          .sortBy(m => (!complete(m), total(m))) // false < true -> complete members first
+          .sortBy(m => (-m.stars, total(m))) // most stars first; part-2 time only breaks ties
           .foreach { m =>
             val t = total(m)
             val marker = if complete(m) then "" else " (only first star on some day)"
