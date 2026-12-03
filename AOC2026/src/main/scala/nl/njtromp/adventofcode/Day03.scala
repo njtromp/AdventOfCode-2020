@@ -22,7 +22,6 @@ class Day03 extends Puzzle[Long] with SimpleMapTypes {
 
   private def countSquaresRotated(map: SimpleMap[Char]): Long =
     val max = Math.min(map.width, map.height)
-    val directions = Set(RIGHT, DOWN, DOWN_RIGHT)
     @tailrec
     def countSquares(points: List[Pos], squares: Set[Set[Pos]]): Long =
       if points.isEmpty then
