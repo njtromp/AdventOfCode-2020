@@ -34,7 +34,7 @@ class Day03 extends Puzzle[Long] with SimpleMapTypes {
           val oneQuarter = upperLeft + d
           val twoQuarters = (oneQuarter.y + d.x, oneQuarter.x - d.y)
           val threeQuarters = (upperLeft.y + d.x, upperLeft.x - d.y)
-          Set(upperLeft, oneQuarter, twoQuarters, threeQuarters)
+          Set(oneQuarter, twoQuarters, threeQuarters)
           )
           .filter(_.forall(p => map.isOnMap(p)))
           .filter(_.forall(p => points.contains(p)))
