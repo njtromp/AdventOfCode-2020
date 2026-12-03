@@ -29,11 +29,11 @@ class Day03 extends Puzzle[Long] with SimpleMapTypes {
         squares.size
       else
         val upperLeft = points.head
-        val deltas = (1 until max).flatMap(y => (1 until max).map(x => (y, x))).toSet
+        val deltas: Set[Pos] = (1 until max).flatMap(y => (1 until max).map(x => (y, x))).toSet
         val newSquares = deltas.map(d =>
           val oneQuarter = upperLeft + d
-          val twoQuarters = (oneQuarter.y + d._2, oneQuarter.x - d._1)
-          val threeQuarters = (upperLeft.y + d._2, upperLeft.x - d._1)
+          val twoQuarters = (oneQuarter.y + d.x, oneQuarter.x - d.y)
+          val threeQuarters = (upperLeft.y + d.x, upperLeft.x - d.y)
           Set(upperLeft, oneQuarter, twoQuarters, threeQuarters)
           )
           .filter(_.forall(p => map.isOnMap(p)))
