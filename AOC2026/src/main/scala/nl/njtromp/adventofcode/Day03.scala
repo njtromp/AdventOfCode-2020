@@ -31,10 +31,10 @@ class Day03 extends Puzzle[Long] with SimpleMapTypes {
         val upperLeft = points.head
         val deltas = (1 until max).flatMap(y => (1 until max).map(x => (y, x))).toSet
         val newSquares = deltas.map(d =>
-          val oneQuater = upperLeft + d
-          val twoQuater = (oneQuater.y + d._2, oneQuater.x - d._1)
-          val threeQuater = (upperLeft.y + d._2, upperLeft.x - d._1)
-          Set(upperLeft, oneQuater, twoQuater, threeQuater)
+          val oneQuarter = upperLeft + d
+          val twoQuarters = (oneQuarter.y + d._2, oneQuarter.x - d._1)
+          val threeQuarters = (upperLeft.y + d._2, upperLeft.x - d._1)
+          Set(upperLeft, oneQuarter, twoQuarters, threeQuarters)
           )
           .filter(_.forall(p => map.isOnMap(p)))
           .filter(_.forall(p => points.contains(p)))
