@@ -26,12 +26,11 @@ class Day04 extends Puzzle[Long] {
     lines.map(bla(_, "00000")).sum
 
   override def exampleAnswerPart2: Long = 0
-  override def solvePart2(lines: List[String]): Long = {
+  override def solvePart2(lines: List[String]): Long =
     if lines.size == 2 then
       0
     else
       lines.map(bla(_, "000000")).sum
-  }
 
 }
 
