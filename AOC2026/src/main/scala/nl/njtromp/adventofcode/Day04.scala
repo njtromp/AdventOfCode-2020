@@ -8,13 +8,13 @@ class Day04 extends Puzzle[Long] {
     def isMatch(pattern: String, slide: String): Boolean =
       pattern.zip(slide).forall { case (p, s) => p == '?' || p == s || s == '?'}
     (1 to target.length).find(length =>
-        target.sliding(length, length).foldLeft(("?" * length, true))(
-          (acc, slide) =>
-            if acc._2 && isMatch(acc._1.take(slide.length), slide) then
-              (combine(acc._1, slide), true)
+        target.sliding(length, length).foldLeft(("?" * length, true)) {
+          case ((pattern, isMatching), slide) =>
+            if isMatching && isMatch(pattern.take(slide.length), slide) then
+              (combine(pattern, slide), true)
             else
-              (acc._1, false)
-        )._2
+              (pattern, false)
+        }._2
     ).getOrElse(0)
 
   override def exampleAnswerPart1: Long = 2 + 3 + 2 + 5 + 4 + 1 + 1
