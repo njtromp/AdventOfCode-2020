@@ -17,7 +17,6 @@ class Day04 extends Puzzle[Long] {
         )._2
     ).getOrElse(0)
 
-
   override def exampleAnswerPart1: Long = 2 + 3 + 2 + 5 + 4 + 1 + 1
   override def solvePart1(lines: List[String]): Long =
     lines.splitOnEmptyLines.head.map(createInstructions).sum
