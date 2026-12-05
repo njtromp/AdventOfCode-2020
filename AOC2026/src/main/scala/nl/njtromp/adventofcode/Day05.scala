@@ -32,13 +32,17 @@ class Day05 extends Puzzle[Long] {
       if number.length > 1 then number.dropRight(1) else "0"
   }
 
-  private def generatePresses(buttons: List[Button], length: Int): List[List[Button]] =
-    def generate(presses: List[Button], length: Int): List[List[Button]] =
+  private def generatePresses(buttons: List[Button], length: Int): Set[Long] =
+    @tailrec
+    def generate(numbers: Set[String], length: Int): Set[String] =
       if length == 0 then
-        List(presses)
+        numbers
       else
-        buttons.flatMap(button => generate(presses :+ button, length - 1))
-    generate(List.empty, length)
+        val newNumbers = numbers
+          .flatMap(number => buttons.map(button => button.press(number)))
+          .diff(numbers)
+        generate(numbers ++ newNumbers, length - 1)
+    generate(Set("0"), length).map(_.toLong)
 
   private def generateNumbers(buttons: List[Button]): Set[Long] =
     @tailrec
@@ -66,9 +70,7 @@ class Day05 extends Puzzle[Long] {
   override def exampleAnswerPart1: Long = 4268
   override def solvePart1(lines: List[String]): Long =
     val buttons = lines.head.split(" ").toList.map(parse)
-    generatePresses(buttons, 3).map(_.foldLeft("0"){
-      case (number, button) => button.press(number)
-    }.toInt).toSet.sum
+    generatePresses(buttons, 3).sum
 
   override def exampleAnswerPart2: Long = 35332647
   override def solvePart2(lines: List[String]): Long =
