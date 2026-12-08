@@ -16,12 +16,11 @@ class Day07 extends Puzzle[String] with SimpleMapTypes {
   }
   private case class ExactLocation(id: String, pos: Pos) extends Location(id) {
     override def get: Pos = pos
-    override def addToRow(row: Int, columns: Map[String, Int], A: Array2DRowRealMatrix, BX: ArrayRealVector, BY: ArrayRealVector): Unit = {
+    override def addToRow(row: Int, columns: Map[String, Int], A: Array2DRowRealMatrix, BX: ArrayRealVector, BY: ArrayRealVector): Unit =
       A.setEntry(row, columns(id), 1.0)
       // X and Y are swapped because of the definition in SimpleMapTypes
       BX.setEntry(row, pos.y.toDouble)
       BY.setEntry(row, pos.x.toDouble)
-    }
   }
   private case class RelativeLocation(id: String, delta: Pos, relativeTo: String) extends Location(id) {
     override def get: Pos = Location.locations(relativeTo).get + delta
@@ -31,7 +30,6 @@ class Day07 extends Puzzle[String] with SimpleMapTypes {
       // X and Y are swapped because of the definition in SimpleMapTypes
       BX.setEntry(row, delta.y.toDouble)
       BY.setEntry(row, delta.x.toDouble)
-
   }
   private case class BetweenLocation(id: String, one: String, two: String) extends Location(id) {
     override def get: Pos = (Location.locations(one).get + Location.locations(two).get) / 2
