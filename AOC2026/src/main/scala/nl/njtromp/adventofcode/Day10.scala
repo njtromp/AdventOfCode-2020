@@ -5,14 +5,9 @@ class Day10 extends Puzzle[Long] with RouteFinding {
   private def moveRobotsToShelter(map: SimpleMap[Char]): Long =
     val robots = map.find('@')
     val shelters = map.find('S')
-    val neighbours = List(UP, DOWN, LEFT, RIGHT)
-    var id = -1
-    robots.flatMap(r =>
-      id = id + 1
-      shelters.map(s => {
-        Math.max(0, dijkstra(map, (_, t) => t == '.' || t == 'S', r, s).size - 1)
-      })
-    ).sum
+    robots
+      .flatMap(r => shelters.map(s => Math.max(0, dijkstra(map, (_, t) => t == '.' || t == 'S', r, s).size - 1)))
+      .sum
 
   private def moveRobotsAsOneToShelter(map: SimpleMap[Char]): Long =
     println(s"Solving: ${map.height}x${map.width}")
